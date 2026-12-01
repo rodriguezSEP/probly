@@ -32,5 +32,5 @@ def fit_resampled_ensemble(estimator, x_train, y_train, k=5, resample="none", se
             idx = subsample_indices(n, rng, frac, strata)
         else:
             idx = np.arange(n)
-        m.fit(x_trainidx, y_train[idx])
+        m.fit(x_train[idx], y_train[idx])
     return ens
