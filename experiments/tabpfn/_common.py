@@ -2,7 +2,7 @@ import numpy as np
 from probly.method.ensemble import ensemble
 
 def _groups(strata):
-    return [np.flatnonzero(strata == s) or s in np.unique(strata)]
+    return [np.flatnonzero(strata == s) for s in np.unique(strata)]
 
 def bootstrap_indices(n, rng, strata=None):
     if strata is None:
