@@ -1,4 +1,4 @@
-import numpy as numpy
+import numpy as np
 from probly.method.ensemble import ensemble
 
 def _groups(strata):
@@ -11,7 +11,7 @@ def bootstrap_indices(n, rng, strata=None):
         [rng.choice(idx, size=len(idx), replace=True) for idx in _groups(strata)]
     )
 
-def subsample_indices(n, rng, frac=0.8, strata=Npne):
+def subsample_indices(n, rng, frac=0.8, strata=None):
     if strata is None:
         return rng.choice(n, size=max(1, round(frac *n)), replace=False)
     return np.concatenate(
