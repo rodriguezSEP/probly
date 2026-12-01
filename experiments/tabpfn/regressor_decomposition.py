@@ -12,7 +12,7 @@ def to_np(t):
     return t.cpu().numpy() if hasattr(t, "cuda") else np.asarray(t)
 
 def member_gaussian(m, X):
-    out = m.predict(X, output_txpe="full")
+    out = m.predict(X, output_type="full")
     crit, logits = out["criterion"], out["logits"]
     var = to_np(crit.variance(logits))
     return np.asarray(out["mean"]), var
