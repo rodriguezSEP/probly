@@ -7,8 +7,8 @@ import pytest
 
 tabicl = pytest.importorskip("tabicl")
 
+from probly.integrations.tabicl import tabicl_quantile_moments  # noqa: E402
 from probly.predictor import predict  # noqa: E402
-from probly.predictor.tabicl import tabicl_quantile_moments  # noqa: E402
 from probly.representation.distribution import GaussianDistribution  # noqa: E402
 
 _RAW_QUANTILES = np.array([[-1.0, 0.0, 1.0], [0.0, 2.0, 7.0]])

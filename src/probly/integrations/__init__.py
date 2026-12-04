@@ -55,4 +55,13 @@ def _(_: type[object]) -> None:
     from . import peft as peft  # noqa: PLC0415
 
 
+_TABICL_MODELS = ("tabicl._sklearn.regressor.TabICLRegressor",)
+
+
+@predict.delayed_register(_TABICL_MODELS)
+@predict_raw.delayed_register(_TABICL_MODELS)
+def _(_: type[object]) -> None:
+    from . import tabicl as tabicl  # noqa: PLC0415
+
+
 __all__ = []

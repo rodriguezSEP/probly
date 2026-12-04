@@ -21,7 +21,7 @@ from typing import cast
 import numpy as np
 from tabicl import TabICLRegressor
 
-from ._common import GaussianDistributionPredictor, predict_raw
+from probly.predictor import GaussianDistributionPredictor, predict_raw
 
 GaussianDistributionPredictor.register(TabICLRegressor)
 
