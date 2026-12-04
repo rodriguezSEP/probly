@@ -6,3 +6,6 @@ __pycache__/
 # large data files are never committed
 data/
 *.parquet
+
+# trial runs are not committed
+results/*_trial.csv
