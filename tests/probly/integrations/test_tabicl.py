@@ -1,4 +1,4 @@
-"""Tests for the TabICL predictor dispatch."""
+"""Tests for the TabICL integration."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import pytest
 
 tabicl = pytest.importorskip("tabicl")
 
+from probly.integrations import _TABICL_MODELS  # noqa: E402
 from probly.integrations.tabicl import tabicl_quantile_moments  # noqa: E402
 from probly.predictor import predict  # noqa: E402
 from probly.representation.distribution import GaussianDistribution  # noqa: E402
@@ -59,6 +60,13 @@ def test_zero_width_quantiles_give_positive_variance() -> None:
     dist = predict(model, np.zeros((3, 1)))
 
     assert np.all(dist.var > 0)
+
+
+def test_registered_type_path_matches_tabicl_class() -> None:
+    """The lazy dispatch string must match where TabICL defines the regressor class."""
+    regressor = tabicl.TabICLRegressor
+    real_path = f"{regressor.__module__}.{regressor.__qualname__}"
+    assert real_path in _TABICL_MODELS
 
 
 def _make_data(n: int, seed: int = 0) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
