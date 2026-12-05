@@ -1,4 +1,4 @@
-from experiments.tabpfn._common import (
+from ._common import (
     bootstrap_indices,
     fit_resampled_ensemble,
     subsample_indices,

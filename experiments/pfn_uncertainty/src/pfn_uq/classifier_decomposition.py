@@ -3,7 +3,7 @@ from tabpfn import TabPFNClassifier
 from probly.representation.sample import create_sample
 from probly.predictor import predict
 from probly.quantification.decomposition.entropy import SecondOrderEntropyDecomposition
-from experiments.tabpfn._common import fit_resampled_ensemble
+from ._common import fit_resampled_ensemble
 from tabpfn.constants import ModelVersion
 
 def classifier_decomposition(x_train, y_train, x_test, k=5, resample="none", n_estimators=1, device="cpu", seed=0, frac=0.8, version=ModelVersion.V3):

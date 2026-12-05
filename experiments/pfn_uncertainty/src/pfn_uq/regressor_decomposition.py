@@ -1,34 +1,26 @@
 import numpy as np
 from tabpfn import TabPFNRegressor
-from tabpfn import ModelVersion
+from tabpfn.constants import ModelVersion
+from probly.predictor import predict_raw
 from probly.quantification.decomposition.variance import SecondOrderVarianceDecomposition
 from probly.representation.distribution import (
     NumpyGaussianDistribution,
     NumpyGaussianDistributionSample,
 )
-from experiments.tabpfn._common import fit_resampled_ensemble
-
-def to_np(t):
-    return t.cpu().numpy() if hasattr(t, "cuda") else np.asarray(t)
-
-def member_gaussian(m, X):
-    out = m.predict(X, output_type="full")
-    crit, logits = out["criterion"], out["logits"]
-    var = to_np(crit.variance(logits))
-    return np.asarray(out["mean"]), var
+from ._common import fit_resampled_ensemble
 
 def regressor_decomposition(x_train, y_train, x_test, k=5, resample="none", n_estimators=1, device="cpu", seed=0, frac=0.8, version=ModelVersion.V3):
     x_train, y_train = np.asarray(x_train), np.asarray(y_train)
 
     ens = fit_resampled_ensemble(
-        TabPFNRegressor.create_default_for_version(version, n_estimators, device=device),
+        TabPFNRegressor.create_default_for_version(version, n_estimators=n_estimators, device=device),
         x_train, y_train, k, resample, seed, frac
     )
 
-    parts = [member_gaussian(m, x_test) for m in ens]
+    parts = [predict_raw(m, x_test) for m in ens]
     means = np.stack([p[0] for p in parts])
-    vars = np.stack([p[1] for p in parts])
+    vars_ = np.stack([p[1] for p in parts])
 
-    dist = NumpyGaussianDistribution(mean=means, var=vars)
+    dist = NumpyGaussianDistribution(mean=means, var=vars_)
     sample = NumpyGaussianDistributionSample(dist, sample_axis=0)
     return SecondOrderVarianceDecomposition(sample)

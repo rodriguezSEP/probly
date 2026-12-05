@@ -281,6 +281,9 @@ minversion = "8.0"
 addopts = [
     "--import-mode=importlib", # to avoid issues with lazy imports
 ]
+markers = [
+    "integration: tests that load real model weights (deselect with -m 'not integration')"
+]
 
 [tool.coverage.run]
 source = ["probly"]

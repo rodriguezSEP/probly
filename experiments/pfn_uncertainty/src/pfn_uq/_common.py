@@ -18,7 +18,7 @@ def subsample_indices(n, rng, frac=0.8, strata=None):
         [rng.choice(idx, size=max(1, round(frac * len(idx))), replace=False) for idx in _groups(strata)]
     )
 
-def fit_resampled_ensemble(estimator, x_train, y_train, k=5, resample="none", seed=0, frac=0, strata=None):
+def fit_resampled_ensemble(estimator, x_train, y_train, k=5, resample="none", seed=0, frac=0.8, strata=None):
     x_train, y_train = np.asarray(x_train), np.asarray(y_train)
     rng = np.random.default_rng(seed)
     n = len(y_train)
