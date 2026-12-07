@@ -62,9 +62,9 @@ All settings live in `src/pfn_uq/config.py` and must not be changed on a persona
 
 ## Notes
 
-- **TabPFN** is not wired up yet. `models.py` raises `NotImplementedError` in two places
-  (`make_model`, `predict_regression`); they are filled in once the TabPFN integration (PR #8)
-  is ready. Classification needs no change.
+- **TabPFN** runs with model version V3 (`CONFIG["tabpfn_version"]`). Mean and variance come from
+  its full bar distribution, the same way as in `probly.integrations.tabpfn`.
+- **Device:** all models run on CPU (`CONFIG["device"]`), so everyone uses the same hardware.
 - **Decomposition** uses the same formulas as probly's `SecondOrderVarianceDecomposition` and
   `SecondOrderEntropyDecomposition`, computed directly from the members' predictions because
   probly's dispatch currently fails on the ensemble output.
