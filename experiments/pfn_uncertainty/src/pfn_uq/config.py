@@ -20,6 +20,7 @@ CONFIG = MappingProxyType(
         "n_estimators": 1,  # no internal ensembling in TabICL / TabPFN
         "member_random_state": 0,  # same for all ensemble members
         "tabpfn_version": "V3",
+        "device": "cpu",  # same hardware for everyone (a Mac would otherwise use MPS)
         # phase 2: bootstrap ensemble
         "n_members": 10,
         "bootstrap_frac": 1.0,  # each member draws n_train rows with replacement

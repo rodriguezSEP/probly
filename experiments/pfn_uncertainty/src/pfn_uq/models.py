@@ -26,10 +26,14 @@ def make_model(model: str, task: str) -> Any:  # noqa: ANN401
         task: "regression" or "classification".
 
     Returns:
-        An unfitted sklearn-style estimator with n_estimators and random_state from CONFIG.
+        An unfitted sklearn-style estimator with n_estimators, random_state and device from CONFIG.
         TabPFN uses the model version CONFIG["tabpfn_version"].
     """
-    settings = {"n_estimators": CONFIG["n_estimators"], "random_state": CONFIG["member_random_state"]}
+    settings = {
+        "n_estimators": CONFIG["n_estimators"],
+        "random_state": CONFIG["member_random_state"],
+        "device": CONFIG["device"],
+    }
     if model == "tabicl":
         return TabICLRegressor(**settings) if task == "regression" else TabICLClassifier(**settings)
     if model == "tabpfn":
