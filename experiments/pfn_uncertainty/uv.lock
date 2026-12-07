@@ -1337,6 +1337,7 @@ all-ml = [
     { name = "scikit-learn", specifier = ">=1.6.0" },
     { name = "sentence-transformers", specifier = ">=2.3.0" },
     { name = "tabicl", specifier = ">=2.2.1" },
+    { name = "tabpfn", specifier = ">=10.0.0" },
     { name = "torch", specifier = ">=2.6.0" },
     { name = "torch-geometric", specifier = ">=2.6.0" },
     { name = "torch-uncertainty", specifier = ">=0.11.0" },
@@ -1389,6 +1390,7 @@ dev = [
     { name = "sphinx-gallery", marker = "python_full_version >= '3.13' and python_full_version < '3.15'" },
     { name = "sphinxcontrib-bibtex", marker = "python_full_version >= '3.13' and python_full_version < '3.15'", specifier = ">=2.0.0" },
     { name = "tabicl", marker = "python_full_version >= '3.13' and python_full_version < '3.15'", specifier = ">=2.2.1" },
+    { name = "tabpfn", marker = "python_full_version >= '3.13' and python_full_version < '3.15'", specifier = ">=10.0.0" },
     { name = "torch", marker = "python_full_version >= '3.13' and python_full_version < '3.15'", specifier = "<2.11.0" },
     { name = "torch", marker = "python_full_version >= '3.13' and python_full_version < '3.15'", specifier = ">=2.6.0" },
     { name = "torch-geometric", marker = "python_full_version >= '3.13' and python_full_version < '3.15'", specifier = ">=2.6.0" },
@@ -1429,6 +1431,11 @@ river = [{ name = "river", specifier = ">=0.21" }]
 sklearn = [{ name = "scikit-learn", specifier = ">=1.6.0" }]
 tabicl = [
     { name = "tabicl", specifier = ">=2.2.1" },
+    { name = "torch", specifier = ">=2.6.0" },
+    { name = "torchvision", specifier = ">=0.21.0" },
+]
+tabpfn = [
+    { name = "tabpfn", specifier = ">=10.0.0" },
     { name = "torch", specifier = ">=2.6.0" },
     { name = "torchvision", specifier = ">=0.21.0" },
 ]
