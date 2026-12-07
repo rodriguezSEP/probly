@@ -17,7 +17,7 @@ dev = ["pytest>=8"]
 probly = { path = "../..", editable = true }
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/pfn_uq"]
+packages = ["src/pfn_uq/tabpfn_tests"]
 
 [build-system]
 requires = ["hatchling"]

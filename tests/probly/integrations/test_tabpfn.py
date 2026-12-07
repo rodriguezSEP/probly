@@ -7,6 +7,7 @@ import pytest
 
 tabpfn = pytest.importorskip("tabpfn")
 torch = pytest.importorskip("torch")
+from tabpfn.constants import ModelVersion  # noqa: E402
 
 from probly.integrations import _TABPFN_MODELS  # noqa: E402
 from probly.predictor import predict, predict_raw  # noqa: E402
@@ -97,7 +98,9 @@ def test_real_regressor_variance_scales_with_target() -> None:
     y = x[:, 0] + 0.1 * rng.normal(size=40)
 
     def fit_predict(target: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        model = tabpfn.TabPFNRegressor(n_estimators=1, device="cpu", random_state=0)
+        model = tabpfn.TabPFNClassifier.create_default_for_version(
+            ModelVersion.V3, n_estimators=1, device="cpu", random_state=0
+        )
         model.fit(x, target)
         return predict_raw(model, x[:5])
 

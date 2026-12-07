@@ -157,6 +157,7 @@ dev = [
 
 tabpfn = [
     "tabpfn>=10.0.0",
+    { include-group = "torch" },
 ]
 
 [tool.uv.dependency-groups]
@@ -283,7 +284,7 @@ addopts = [
     "--import-mode=importlib", # to avoid issues with lazy imports
 ]
 markers = [
-    "integration: tests that load real model weights (deselect with -m 'not integration')"
+    "integration: tests that load real pretrained models (slow, need model downloads)"
 ]
 
 [tool.coverage.run]

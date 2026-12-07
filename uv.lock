@@ -2693,6 +2693,8 @@ sklearn = [
 ]
 tabpfn = [
     { name = "tabpfn" },
+    { name = "torch" },
+    { name = "torchvision" },
 ]
 test = [
     { name = "packaging" },
@@ -2844,7 +2846,11 @@ lint = [
 ]
 river = [{ name = "river", specifier = ">=0.21" }]
 sklearn = [{ name = "scikit-learn", specifier = ">=1.6.0" }]
-tabpfn = [{ name = "tabpfn", specifier = ">=10.0.0" }]
+tabpfn = [
+    { name = "tabpfn", specifier = ">=10.0.0" },
+    { name = "torch", specifier = ">=2.6.0" },
+    { name = "torchvision", specifier = ">=0.21.0" },
+]
 test = [
     { name = "packaging" },
     { name = "pytest", specifier = ">=8.3.5" },
