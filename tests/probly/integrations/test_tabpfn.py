@@ -98,7 +98,7 @@ def test_real_regressor_variance_scales_with_target() -> None:
     y = x[:, 0] + 0.1 * rng.normal(size=40)
 
     def fit_predict(target: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        model = tabpfn.TabPFNClassifier.create_default_for_version(
+        model = tabpfn.TabPFNRegressor.create_default_for_version(
             ModelVersion.V3, n_estimators=1, device="cpu", random_state=0
         )
         model.fit(x, target)
@@ -119,7 +119,9 @@ def test_real_classifier_returns_probabilities() -> None:
 
     features, y = load_breast_cancer(return_X_y=True)
     x_train, x_test, y_train, y_test = train_test_split(features, y, test_size=0.3, random_state=0)
-    model = tabpfn.TabPFNClassifier(n_estimators=1, device="cpu", random_state=0)
+    model = tabpfn.TabPFNClassifier.create_default_for_version(
+        ModelVersion.V3, n_estimators=1, device="cpu", random_state=0
+    )
     model.fit(x_train, y_train)
 
     probs = predict(model, x_test).probabilities
