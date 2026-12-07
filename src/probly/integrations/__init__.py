@@ -64,4 +64,13 @@ def _(_: type[object]) -> None:
     from . import tabicl as tabicl  # noqa: PLC0415
 
 
+_TABPFN_MODELS = ("tabpfn.regressor.TabPFNRegressor",)
+
+
+@predict.delayed_register(_TABPFN_MODELS)
+@predict_raw.delayed_register(_TABPFN_MODELS)
+def _(_: type[object]) -> None:
+    from . import tabpfn as tabpfn  # noqa: PLC0415
+
+
 __all__ = []

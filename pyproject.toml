@@ -105,6 +105,7 @@ all_ml = [
     { include-group = "transformers" },
     { include-group = "torch-uncertainty" },
     { include-group = "tabicl" },
+    { include-group = "tabpfn" },
 ]
 test = [
     "pytest>=8.3.5",       # for testing
@@ -156,6 +157,11 @@ dev = [
 ]
 tabicl = [
     "tabicl>=2.2.1",
+    { include-group = "torch" },
+]
+
+tabpfn = [
+    "tabpfn>=10.0.0",
     { include-group = "torch" },
 ]
 
